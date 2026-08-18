@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>しゅくだいカレンダーの つかいかた</title>
+  <style>
+    :root {
+      --main-color: #22c55e;
+      --bg-color: #f0fdf4;
+      --text-color: #333;
+    }
+    body {
+      font-family: 'Hiragino Maru Gothic ProN', 'Rounded M+ 1c', 'Meiryo', sans-serif;
+      background-color: #f3f4f6;
+      color: var(--text-color);
+      line-height: 1.8;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-top: 10px solid var(--main-color);
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding: 30px;
+      }
+    }
+    h1 {
+      color: var(--main-color);
+      text-align: center;
+      font-size: 22px;
+      border-bottom: 3px dashed var(--main-color);
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 26px; }
+    }
+    h2 {
+      background-color: var(--bg-color);
+      color: #166534;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 18px;
+      margin-top: 10px;
+      border-left: 6px solid var(--main-color);
+    }
+    @media (min-width: 640px) {
+      h2 { font-size: 20px; }
+    }
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .step-box {
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 25px;
+      background-color: #fafafa;
+    }
+    .icon-list {
+      list-style-type: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .icon-list li {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      margin: 0;
+    }
+    .icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+    .warning-box {
+      background-color: #fef2f2;
+      border-left: 6px solid #ef4444;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .warning-box h3 {
+      color: #b91c1c;
+      margin-top: 0;
+      font-size: 18px;
+    }
+    .info-box {
+      background-color: #eff6ff;
+      border-left: 6px solid #3b82f6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+    .info-box h3 {
+      color: #1d4ed8;
+      margin-top: 0;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    ruby {
+      font-size: 1em;
+    }
+    rt {
+      font-size: 0.6em;
+      color: #666;
+    }
+    .btn-image {
+      display: inline-block;
+      background-color: var(--main-color);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin: 0 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .btn-gray {
+      display: inline-block;
+      background-color: #e5e7eb;
+      color: #374151;
+      padding: 5px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin: 0 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .classroom-mock {
+      background-color: #f4f6f8;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 0;
+      margin: 15px 0;
+      font-family: 'Roboto', 'Hiragino Kaku Gothic ProN', sans-serif;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .mock-post {
+      padding: 15px;
+      border-bottom: 1px solid #dadce0;
+      display: flex;
+    }
+    .mock-comment-section {
+      background-color: #f4f6f8;
+      padding: 15px;
+    }
+    .mock-comment-header {
+      font-size: 14px;
+      color: #3c4043;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+    }
+    .mock-comment-header svg {
+      width: 24px;
+      height: 24px;
+      fill: #5f6368;
+      margin-right: 10px;
+    }
+    .mock-comment {
+      display: flex;
+    }
+    .mock-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      margin-right: 15px;
+      flex-shrink: 0;
+      background-color: #00838f;
+    }
+    .mock-content {
+      flex-grow: 1;
+    }
+    .mock-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .mock-name {
+      font-weight: bold;
+      color: #3c4043;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+    .mock-date {
+      color: #5f6368;
+      font-size: 12px;
+    }
+    .mock-text {
+      color: #202124;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .mock-highlight {
+      background-color: #fef08a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      border: 1px dashed #ca8a04;
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 18px;
+      color: #b45309;
+    }
+
+    .mock-window {
+      background-color: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 350px;
+    }
+    .mock-window-label {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .image-caption {
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    
+    .mock-login-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .mock-login-title {
+      text-align: center;
+      color: #16a34a;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .mock-input-group { margin-bottom: 12px; }
+    .mock-label { font-size: 12px; font-weight: bold; color: #475569; margin-bottom: 4px; }
+    .mock-input, .mock-input-password {
+      width: 100%;
+      border: 2px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      box-sizing: border-box;
+      background: #fff;
+      font-family: monospace;
+      color: #333;
+    }
+    .mock-input-password { letter-spacing: 4px; }
+    .mock-btn-large {
+      background-color: #22c55e;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .mock-cal-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .mock-cal-header {
+      background: #22c55e;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .mock-cal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 15px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .mock-cal-row.success { background-color: #f0fdf4; }
+    .mock-cal-row:last-child { border-bottom: none; }
+    .mock-cal-date { font-weight: bold; color: #334155; font-size: 14px; }
+    .mock-cal-icons { font-size: 14px; }
+    .mock-cal-stamp { font-size: 20px; font-weight: bold; color: #f43f5e; width: 30px; text-align: right;}
+
+    .mock-alert-box-ui {
+      background-color: #fef2f2;
+      border-left: 6px solid #ef4444;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .mock-alert-title-ui {
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .mock-alert-list-ui {
+      color: #dc2626;
+      margin: 5px 0 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1><ruby>宿題<rt>しゅくだい</rt></ruby>カレンダーの つかいかた</h1>
+
+    <div class="step-box">
+      <h2>１．パスコードを かくにんしよう</h2>
+      <p>パスコードは、Googleクラスルームに のっています。「キーボー<ruby>島<rt>じま</rt></ruby>」と おなじ パスコードです。</p>
+      
+      <div class="info-box">
+        <h3>💡 パスコードの 見つけかた</h3>
+        <p>クラスルームの <strong>「クラスのコメント」</strong> に 書いてある <strong>６<ruby>桁<rt>けた</rt></ruby>の <ruby>文字<rt>もじ</rt></ruby>と <ruby>数字<rt>すうじ</rt></ruby></strong> が あなたの パスコードです。</p>
+        
+        <div class="classroom-mock">
+          <div class="mock-post">
+            <div class="mock-avatar">山</div>
+            <div class="mock-content">
+              <div class="mock-header">
+                <span class="mock-name">山口先生 ▶ 生徒１人</span>
+                <span class="mock-date">4月10日</span>
+              </div>
+              <div class="mock-text">
+                s10129999<br>
+                タロウ
+              </div>
+            </div>
+          </div>
+          <div class="mock-comment-section">
+            <div class="mock-comment-header">
+              <svg focusable="false" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+              クラスのコメント 1 件
+            </div>
+            <div class="mock-comment">
+              <div class="mock-avatar" style="width: 32px; height: 32px; font-size: 14px;">山</div>
+              <div class="mock-content">
+                <div class="mock-header">
+                  <span class="mock-name">山口先生</span>
+                  <span class="mock-date">・ 4月10日</span>
+                </div>
+                <div class="mock-text">
+                  <span class="mock-highlight">x9y8z7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-caption">↑このような コメントを さがしてね。（なまえや パスコードは 例です）</div>
+      </div>
+
+      <div class="warning-box">
+        <h3>⚠️ 先生との おやくそく</h3>
+        <p>パスコードは、あなただけの ひみつの カギです。</p>
+        <p><strong>ぜったいに ほかの 人に 見せては いけません。</strong></p>
+        <p><strong>ほかの 人の パスコードを 見ても いけません。</strong></p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <h2>２．ページに はいろう</h2>
+      <p>がめんが ひらいたら、あなたの<strong>「しゅっせきばんごう」</strong>と かくにんした<strong>「パスコード」</strong>を いれましょう。</p>
+      
+      <div class="mock-window">
+        <div class="mock-window-label">【がめんの 見本】</div>
+        <div class="mock-login-box">
+          <div class="mock-login-title">しゅくだいチェック</div>
+          <div class="mock-input-group">
+            <div class="mock-label">しゅっせきばんごう</div>
+            <div class="mock-input">1</div>
+          </div>
+          <div class="mock-input-group">
+            <div class="mock-label">パスコード</div>
+            <div class="mock-input-password">x9y8z7</div>
+          </div>
+          <div class="mock-btn-large">はいる</div>
+        </div>
+      </div>
+      <div class="image-caption">↑ばんごうと パスコードを いれて ボタンを おします。</div>
+
+      <p>いれたら、<span class="btn-image">はいる</span> ボタンを おします。</p>
+    </div>
+
+    <div class="step-box">
+      <h2>３．マークを かくにんしよう</h2>
+      <p>あなたの ページが ひらきます。<ruby>宿題<rt>しゅくだい</rt></ruby>を やって、先生に かくにんしてもらうと、カレンダーに マークが つきます。</p>
+      
+      <div class="mock-window">
+        <div class="mock-window-label">【がめんの 見本】</div>
+        <div class="mock-cal-box">
+          <div class="mock-cal-header">しゅくだいカレンダー</div>
+          <div class="mock-cal-row success">
+            <div class="mock-cal-date">4月10日</div>
+            <div class="mock-cal-icons">📱 📖 ✏️</div>
+            <div class="mock-cal-stamp">💮</div>
+          </div>
+          <div class="mock-cal-row">
+            <div class="mock-cal-date">4月11日</div>
+            <div class="mock-cal-icons">📱 📖</div>
+            <div class="mock-cal-stamp">-</div>
+          </div>
+        </div>
+      </div>
+      <div class="image-caption">↑おわった しゅくだいの ところに マークが つくよ！</div>
+
+      <ul class="icon-list">
+        <li><span class="icon">📱</span> <span>ミライシード</span></li>
+        <li><span class="icon">📖</span> <span><ruby>音読<rt>おんどく</rt></ruby> （先生が よみこむよ！）</span></li>
+        <li><span class="icon">✏️</span> <span>かん<ruby>字<rt>じ</rt></ruby> （先生が よみこむよ！）</span></li>
+        <li><span class="icon">📓</span> <span>にっき （<ruby>金<rt>きん</rt></ruby>よう<ruby>日<rt>び</rt></ruby>だけ）</span></li>
+      </ul>
+
+      <p style="text-align: center; font-size: 18px; margin-top: 20px; font-weight: bold;">
+        ぜんぶ おわると、カレンダーに<br>
+        <span style="font-size: 40px; line-height: 1.2;">💮</span><br>
+        が つくよ！ がんばろう！
+      </p>
+    </div>
+
+    <div class="warning-box">
+      <h3>⚠️ わすれものは ないかな？</h3>
+      <p>がめんの 上のほうに <strong>「だしていないものがあります！」</strong> と <ruby>赤<rt>あか</rt></ruby>い <ruby>字<rt>じ</rt></ruby>で 出たときは、プリントや <ruby>作品<rt>さくひん</rt></ruby>など、先生に だすのを わすれている ものが あります。</p>
+      
+      <div class="mock-window" style="background-color: transparent; border: none; padding: 0;">
+        <div class="mock-alert-box-ui">
+          <div class="mock-alert-title-ui">⚠️ だしていないものがあります！</div>
+          <ul class="mock-alert-list-ui">
+            <li>バンダナ</li>
+          </ul>
+        </div>
+      </div>
+      
+      <p><ruby>名前<rt>なまえ</rt></ruby>を かくにんして、あした 学校へ もっていきましょう。</p>
+    </div>
+
+    <div class="step-box">
+      <h2>４．おわるときは</h2>
+      <p>がめんの 上にある <span class="btn-gray">もどる</span> ボタンを おすと、さいしょの がめんに もどります。</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
